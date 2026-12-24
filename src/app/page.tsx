@@ -267,7 +267,7 @@ export default function HomePage() {
       {/* 8. Masonry Reference Gallery */}
       <section className="border-t border-[#e2e8f0] bg-[#f4f7fb] py-20 lg:py-28">
         <div className="container-arch">
-          <GallerySection limit={9} />
+          <GallerySection limit={11} />
           <div className="mt-10 text-center">
             <Link
               href="/gallery/"

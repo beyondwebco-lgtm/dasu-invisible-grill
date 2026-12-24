@@ -4,7 +4,7 @@ Static, responsive marketing website for **Dasu Invisible Grill – Vijayawada**
 
 ## Tech Stack
 
-- **Framework:** Next.js 15 (App Router, static HTML export to `out/`)
+- **Framework:** Next.js 15 (er, App Routstatic HTML export to `out/`)
 - **Language:** TypeScript (strict mode)
 - **Styling:** Tailwind CSS v4
 - **Animations:** Motion (`motion/react`) with reduced-motion support
@@ -19,7 +19,7 @@ Before going live with the production domain, confirm and update:
 2. **Production Domain & Canonical URLs:** Update `siteUrl` and set `canonicalConfirmed: true` in `src/data/site-config.ts`. This automatically enables canonical tags, `sitemap.xml`, and `robots.txt` for the confirmed domain.
 3. **WhatsApp Integration (Confirmed):** Contact and WhatsApp enquiries are wired to `+91 7842174626` (`https://wa.me/917842174626`).
 4. **Proposed Service Categories:** Review `proposedSubServices` in `src/data/services.ts` and keep only the service types confirmed by the business owner.
-5. **Project Gallery Photography:** Replace the representative architectural reference images in `public/images/` and `src/data/gallery.ts` with genuine completed installation photographs once supplied, and update the transparency note in `src/app/gallery/page.tsx` and `src/components/GallerySection.tsx`.
+5. **Project Gallery Media (Updated):** Genuine installation photos (`public/images/gallery/`) and walkthrough videos (`public/videos/`) are wired into `src/data/gallery.ts`. Additional Mosquito Protection photos can be added to the same folder as they become available.
 
 ## Commands
 

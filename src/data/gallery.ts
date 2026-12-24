@@ -2,6 +2,7 @@ export type GalleryCategory =
   | "All"
   | "Invisible Grills"
   | "Pigeon Control"
+  | "Ceiling Hangers"
   | "Mosquito Protection";
 
 export interface GalleryItem {
@@ -11,124 +12,173 @@ export interface GalleryItem {
   category: Exclude<GalleryCategory, "All">;
   image: string;
   imageAlt: string;
-  aspect: "landscape" | "portrait" | "square";
+  aspect: "landscape" | "portrait" | "square" | "wide";
+}
+
+export interface GalleryVideo {
+  id: string;
+  title: string;
+  caption: string;
+  src: string;
 }
 
 export const GALLERY_FILTERS: GalleryCategory[] = [
   "All",
   "Invisible Grills",
   "Pigeon Control",
+  "Ceiling Hangers",
   "Mosquito Protection",
 ];
 
-// Representative architectural reference imagery only — replace with genuine completed Vijayawada project photos once supplied.
+// Genuine installation photographs supplied by Dasu Invisible Grill.
 export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: "g-1",
-    title: "High-Rise Balcony Concept",
-    caption: "Representative reference showing open-view apartment balcony aesthetics.",
+    title: "Multi-Storey Apartment Balconies",
+    caption:
+      "Vertical invisible grills installed neatly across multi-floor residential balconies.",
     category: "Invisible Grills",
-    image: "/images/hero-invisible-grills.webp",
-    imageAlt: "Representative architectural photo of a high-rise apartment balcony view",
-    aspect: "landscape",
-  },
-  {
-    id: "g-2",
-    title: "Residential Facade Harmony",
-    caption: "Representative multi-storey apartment elevation with clean balcony lines.",
-    category: "Invisible Grills",
-    image: "/images/app-apartments.webp",
-    imageAlt: "Representative photo of a contemporary residential apartment facade",
+    image: "/images/gallery/balcony-exterior-multistorey.webp",
+    imageAlt:
+      "Multi-storey apartment building exterior with vertical invisible grills fitted on three balconies",
     aspect: "portrait",
   },
   {
+    id: "g-2",
+    title: "Panoramic Balcony Sunset View",
+    caption:
+      "Full-height vertical invisible grill cables preserving open skyline visibility at dusk.",
+    category: "Invisible Grills",
+    image: "/images/gallery/balcony-panorama-invisible-grill.webp",
+    imageAlt:
+      "Open apartment balcony view through vertical invisible grills overlooking a pink sunset cityscape",
+    aspect: "wide",
+  },
+  {
     id: "g-3",
-    title: "Fresh Balcony Living",
-    caption: "Representative outdoor balcony setting suited for discreet bird protection.",
-    category: "Pigeon Control",
-    image: "/images/hero-pigeon-control.webp",
-    imageAlt: "Representative photo of a clean sunlit residential balcony overlooking greenery",
-    aspect: "square",
+    title: "Staircase Invisible Grill",
+    caption:
+      "Vertical tensioned invisible grill cables running along modern floating staircase treads.",
+    category: "Invisible Grills",
+    image: "/images/gallery/staircase-invisible-grill.webp",
+    imageAlt:
+      "Interior floating staircase with vertical stainless steel invisible grill cables",
+    aspect: "portrait",
   },
   {
     id: "g-4",
-    title: "Sliding Doorway Airflow",
-    caption: "Representative living room opening suited for sliding mosquito mesh options.",
-    category: "Mosquito Protection",
-    image: "/images/hero-mosquito-protection.webp",
-    imageAlt: "Representative interior photo of sliding balcony doors in a bright living room",
-    aspect: "landscape",
+    title: "Bedroom Window Invisible Grill",
+    caption:
+      "Clean vertical invisible grill installation framing an unobstructed evening skyline view.",
+    category: "Invisible Grills",
+    image: "/images/gallery/bedroom-window-sunset-view.webp",
+    imageAlt:
+      "Bedroom window fitted with vertical invisible grill cables looking out over a sunset city view",
+    aspect: "wide",
   },
   {
     id: "g-5",
-    title: "Precision Cable Detail",
-    caption: "Representative close-up showing slim anodized framing adaptable to open stair landings.",
-    category: "Invisible Grills",
-    image: "/images/app-staircases.webp",
-    imageAlt: "Representative close-up photo of vertical stainless steel invisible grill cables",
+    title: "Pigeon Net & Ceiling Hanger",
+    caption:
+      "Discreet balcony pigeon safety netting paired with a ceiling-mounted pulley drying hanger.",
+    category: "Pigeon Control",
+    image: "/images/gallery/pigeon-net-balcony-hanger.webp",
+    imageAlt:
+      "Balcony enclosed with white pigeon safety netting alongside ceiling-mounted clothes drying rods",
     aspect: "portrait",
   },
   {
     id: "g-6",
-    title: "Villa Terrace Openness",
-    caption: "Representative luxury villa terrace framed for unobstructed outdoor greenery.",
+    title: "Casement Window Installation",
+    caption:
+      "Vertical invisible grill cables with cross-wires fitted cleanly across an open casement window.",
     category: "Invisible Grills",
-    image: "/images/app-luxury-villas.webp",
-    imageAlt: "Representative photo of a modern villa terrace overlooking trees",
+    image: "/images/gallery/casement-window-invisible-grill.webp",
+    imageAlt:
+      "Open dark-framed casement window fitted with vertical invisible grill cables and horizontal cross-wires",
     aspect: "landscape",
   },
   {
     id: "g-7",
-    title: "Clean Utility & Service Zone",
-    caption: "Representative bright utility balcony suited for bird protection planning.",
-    category: "Pigeon Control",
-    image: "/images/app-utility-areas.webp",
-    imageAlt: "Representative photo of a neat modern balcony utility zone",
-    aspect: "square",
+    title: "Utility Balcony & Ceiling Hanger",
+    caption:
+      "Vertical invisible grill enclosure paired with a ceiling-mounted drying hanger arrangement.",
+    category: "Invisible Grills",
+    image: "/images/gallery/utility-balcony-ceiling-hanger.webp",
+    imageAlt:
+      "Apartment utility balcony with vertical invisible grill cables and ceiling-mounted clothes drying rods",
+    aspect: "portrait",
   },
   {
     id: "g-8",
-    title: "Daylight Corner Window",
-    caption: "Representative bedroom corner window suited for mosquito mesh and window grills.",
-    category: "Mosquito Protection",
-    image: "/images/app-windows.webp",
-    imageAlt: "Representative photo of a bright bedroom corner window",
-    aspect: "landscape",
+    title: "Wide Apartment Window Grill",
+    caption:
+      "Discreet vertical cables across a multi-panel window keeping daylight and views open.",
+    category: "Invisible Grills",
+    image: "/images/gallery/apartment-window-sunset-grill.webp",
+    imageAlt:
+      "Multi-panel apartment window with vertical invisible grills overlooking a golden sunset skyline",
+    aspect: "wide",
   },
   {
     id: "g-9",
-    title: "Balcony Edge Detail",
-    caption: "Representative architectural balcony edge showing clean natural daylight.",
-    category: "Pigeon Control",
-    image: "/images/about-installation.webp",
-    imageAlt: "Representative close-up architectural photo of a modern balcony edge",
-    aspect: "square",
+    title: "High-Rise Horizontal Balcony Grill",
+    caption:
+      "Horizontal invisible grill cables with cross-ties installed across a high-rise apartment balcony.",
+    category: "Invisible Grills",
+    image: "/images/gallery/highrise-balcony-horizontal-grill.webp",
+    imageAlt:
+      "High-rise apartment balcony fitted with horizontal invisible grill cables and cross-ties",
+    aspect: "landscape",
   },
   {
     id: "g-10",
-    title: "Residential Doorway Transition",
-    caption: "Representative interior-to-balcony doorway suited for door mosquito mesh.",
-    category: "Mosquito Protection",
-    image: "/images/service-mosquito-protection.webp",
-    imageAlt: "Representative photo of a sunlit doorway leading to a residential balcony",
+    title: "Utility Area Ceiling Hanger",
+    caption:
+      "Ceiling-mounted pulley clothes drying hanger with stainless steel rods inside a tiled utility area.",
+    category: "Ceiling Hangers",
+    image: "/images/gallery/ceiling-hanger-utility-area.webp",
+    imageAlt:
+      "Tiled utility area featuring a ceiling-mounted pulley clothes drying hanger with six stainless steel rods",
     aspect: "portrait",
   },
   {
     id: "g-11",
-    title: "Independent House Sit-Out",
-    caption: "Representative contemporary house exterior with clean balcony openings.",
-    category: "Invisible Grills",
-    image: "/images/app-independent-houses.webp",
-    imageAlt: "Representative photo of a contemporary independent house balcony",
-    aspect: "landscape",
+    title: "Six-Rod Ceiling Drying Hanger",
+    caption:
+      "Clean overhead pulley installation maximizing floor space in residential utility balconies.",
+    category: "Ceiling Hangers",
+    image: "/images/gallery/ceiling-hanger-six-rod-view.webp",
+    imageAlt:
+      "Overhead view of a six-rod ceiling-mounted pulley clothes drying hanger",
+    aspect: "portrait",
+  },
+];
+
+// Genuine installation videos supplied by Dasu Invisible Grill.
+export const GALLERY_VIDEOS: GalleryVideo[] = [
+  {
+    id: "v-1",
+    title: "Site Installation Video 01",
+    caption: "Recorded walkthrough of a completed installation site.",
+    src: "/videos/project-video-01.mp4",
   },
   {
-    id: "g-12",
-    title: "Pleated Balcony Screen",
-    caption: "Representative residential balcony opening fitted with sleek sliding pleated mesh.",
-    category: "Mosquito Protection",
-    image: "/images/gallery-sliding-mesh.webp",
-    imageAlt: "Representative photo of a sleek pleated sliding mosquito mesh door opening onto a balcony",
-    aspect: "landscape",
+    id: "v-2",
+    title: "Site Installation Video 02",
+    caption: "Close look at finished alignment and open balcony visibility.",
+    src: "/videos/project-video-02.mp4",
+  },
+  {
+    id: "v-3",
+    title: "Site Installation Video 03",
+    caption: "Completed residential site video clip.",
+    src: "/videos/project-video-03.mp4",
+  },
+  {
+    id: "v-4",
+    title: "Site Installation Video 04",
+    caption: "Additional installation site walkthrough video.",
+    src: "/videos/project-video-04.mp4",
   },
 ];
