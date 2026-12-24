@@ -62,7 +62,7 @@ export function PageHeader({
               {eyebrow}
             </span>
           </div>
-          <h1 className="font-heading text-[34px] font-bold leading-[1.15] tracking-[-0.025em] text-white sm:text-[44px] lg:text-[52px]">
+          <h1 className="font-heading text-[28px] font-bold leading-[1.15] tracking-[-0.025em] text-white min-[400px]:text-[32px] sm:text-[44px] lg:text-[52px]">
             {title}
           </h1>
           <p className="mt-5 max-w-2xl text-[16px] leading-[1.7] text-white/80 sm:text-[17px]">

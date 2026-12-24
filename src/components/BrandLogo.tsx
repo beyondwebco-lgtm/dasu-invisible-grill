@@ -46,7 +46,9 @@ export function BrandLogo({
         height={294}
         priority
         className={`w-auto object-contain ${
-          compact ? "h-[44px]" : "h-[52px] sm:h-[60px]"
+          compact
+            ? "h-[42px]"
+            : "h-[44px] min-[380px]:h-[50px] sm:h-[58px]"
         }`}
       />
       {!compact && (

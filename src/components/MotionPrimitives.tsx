@@ -29,8 +29,8 @@ export function Reveal({
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: "some" }}
-      transition={{ duration: 0.65, delay, ease: ARCH_EASE }}
-      className={className}
+      transition={{ duration: 0.55, delay, ease: ARCH_EASE }}
+      className={`transform-gpu ${className}`}
     >
       {children}
     </motion.div>
@@ -59,8 +59,8 @@ export function ImageReveal({
       initial={{ opacity: 0, scale: 1.04 }}
       whileInView={{ opacity: 1, scale: 1 }}
       viewport={{ once: true, amount: "some" }}
-      transition={{ duration: 0.85, delay, ease: ARCH_EASE }}
-      className={`overflow-hidden ${className}`}
+      transition={{ duration: 0.7, delay, ease: ARCH_EASE }}
+      className={`overflow-hidden transform-gpu ${className}`}
     >
       {children}
     </motion.div>
@@ -91,7 +91,10 @@ export function ParallaxFrame({
       {prefersReduced ? (
         <div className="h-full w-full">{children}</div>
       ) : (
-        <motion.div style={{ y }} className="h-[112%] w-full -translate-y-[6%]">
+        <motion.div
+          style={{ y }}
+          className="h-[112%] w-full -translate-y-[6%] transform-gpu will-change-transform"
+        >
           {children}
         </motion.div>
       )}

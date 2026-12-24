@@ -33,7 +33,7 @@ export function ServiceCards({ compactHeading = false }: ServiceCardsProps) {
           </Reveal>
         )}
 
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
           {SERVICES.map((service, idx) => (
             <Reveal
               key={service.id}
@@ -83,7 +83,7 @@ export function ServiceCards({ compactHeading = false }: ServiceCardsProps) {
                   ))}
                 </ul>
 
-                <div className="mt-auto grid grid-cols-2 gap-3 pt-7">
+                <div className="mt-auto grid grid-cols-1 gap-3 pt-7 min-[380px]:grid-cols-2">
                   <Link
                     href={service.href}
                     className="inline-flex items-center justify-center gap-1.5 border border-[#082568] px-4 py-2.5 text-[13.5px] font-semibold text-[#082568] transition-colors hover:bg-[#082568] hover:text-white"

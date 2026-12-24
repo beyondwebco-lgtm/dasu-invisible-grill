@@ -135,7 +135,7 @@ export function SiteFooter() {
       </div>
 
       {/* Bottom Legal Bar */}
-      <div className="border-t border-white/15 bg-[#051845] pb-20 lg:pb-0">
+      <div className="border-t border-white/15 bg-[#051845] pb-[calc(4.75rem+env(safe-area-inset-bottom))] lg:pb-0">
         <div className="container-arch flex flex-col items-start justify-between gap-4 py-6 text-[13px] text-white/70 md:flex-row md:items-center">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <span>

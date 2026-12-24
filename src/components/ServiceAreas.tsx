@@ -57,7 +57,7 @@ export function ServiceAreas() {
                   All Vijayawada City Areas
                 </h3>
               </div>
-              <ul className="grid grid-cols-2 gap-x-4 gap-y-2.5 text-[14px] text-[#374151]">
+              <ul className="grid grid-cols-1 gap-x-4 gap-y-2.5 text-[14px] text-[#374151] min-[420px]:grid-cols-2">
                 {SITE_CONFIG.serviceCoverage.vijayawadaAreas.map((area) => (
                   <li key={area} className="flex items-center gap-2">
                     <span
@@ -77,7 +77,7 @@ export function ServiceAreas() {
                   Nearby Areas (Within {SITE_CONFIG.serviceCoverage.radiusKm} km)
                 </h3>
               </div>
-              <ul className="grid grid-cols-2 gap-x-4 gap-y-2.5 text-[14px] text-[#374151]">
+              <ul className="grid grid-cols-1 gap-x-4 gap-y-2.5 text-[14px] text-[#374151] min-[420px]:grid-cols-2">
                 {SITE_CONFIG.serviceCoverage.nearbyAreas.map((area) => (
                   <li key={area} className="flex items-center gap-2">
                     <span

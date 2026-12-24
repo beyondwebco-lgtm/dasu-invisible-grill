@@ -45,8 +45,18 @@ export function SiteHeader() {
         setServicesOpen(false);
       }
     };
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setServicesOpen(false);
+        setMobileOpen(false);
+      }
+    };
     document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleEscape);
+    };
   }, []);
 
   useEffect(() => {
@@ -215,7 +225,7 @@ export function SiteHeader() {
           >
             <nav
               aria-label="Mobile navigation"
-              className="container-arch flex max-h-[calc(100vh-78px)] flex-col gap-1 overflow-y-auto py-5 pb-8"
+              className="container-arch flex max-h-[calc(100svh-78px)] flex-col gap-1 overflow-y-auto overscroll-contain py-5 pb-10"
             >
               {SITE_CONFIG.navigation.map((item) => {
                 if ("children" in item && item.children) {

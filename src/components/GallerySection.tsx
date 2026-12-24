@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import {
@@ -32,6 +32,7 @@ export function GallerySection({
 }: GallerySectionProps) {
   const [activeFilter, setActiveFilter] = useState<GalleryCategory>("All");
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const lightboxTouchX = useRef<number | null>(null);
 
   const filteredItems = GALLERY_ITEMS.filter((item) =>
     activeFilter === "All" ? true : item.category === activeFilter
@@ -112,7 +113,7 @@ export function GallerySection({
               role="tab"
               aria-selected={isActive}
               onClick={() => setActiveFilter(filter)}
-              className={`cursor-pointer px-4 py-2 text-[14px] font-medium transition-colors ${
+              className={`cursor-pointer px-3.5 py-2 text-[13px] font-medium transition-colors sm:px-4 sm:text-[14px] ${
                 isActive
                   ? "bg-[#082568] text-white"
                   : "bg-[#f4f7fb] text-[#111827] hover:bg-[#e9f1fc] hover:text-[#082568]"
@@ -324,8 +325,27 @@ export function GallerySection({
               transition={{ duration: 0.25 }}
               className="relative w-full max-w-4xl bg-white shadow-2xl"
               onClick={(e) => e.stopPropagation()}
+              onTouchStart={(e) => {
+                lightboxTouchX.current = e.touches[0]?.clientX ?? null;
+              }}
+              onTouchEnd={(e) => {
+                const startX = lightboxTouchX.current;
+                const endX = e.changedTouches[0]?.clientX ?? null;
+                lightboxTouchX.current = null;
+                if (startX === null || endX === null) return;
+                const delta = endX - startX;
+                if (Math.abs(delta) > 45) {
+                  setLightboxIndex((prev) =>
+                    prev === null
+                      ? null
+                      : delta < 0
+                        ? (prev + 1) % visibleItems.length
+                        : (prev - 1 + visibleItems.length) % visibleItems.length
+                  );
+                }
+              }}
             >
-              <div className="relative h-[62vh] max-h-[620px] w-full bg-[#051845]">
+              <div className="relative h-[54svh] max-h-[620px] min-h-[260px] w-full bg-[#051845] sm:h-[62svh]">
                 <Image
                   src={currentItem.image}
                   alt={currentItem.imageAlt}

@@ -38,13 +38,17 @@ export function FloatingActions() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Enquire on WhatsApp"
-        className="fixed bottom-[76px] right-4 z-40 flex h-11 w-11 items-center justify-center rounded-full bg-[#16a34a] text-white shadow-[0_8px_24px_rgba(22,163,74,0.35)] lg:hidden"
+        style={{ bottom: "calc(4.5rem + env(safe-area-inset-bottom))" }}
+        className="fixed right-4 z-40 flex h-11 w-11 items-center justify-center rounded-full bg-[#16a34a] text-white shadow-[0_8px_24px_rgba(22,163,74,0.35)] transition-transform active:scale-95 lg:hidden"
       >
         <MessageCircle className="h-5 w-5" />
       </a>
 
-      {/* Mobile Bottom Action Bar */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#e2e8f0] bg-white/95 shadow-[0_-8px_24px_rgba(8,37,104,0.08)] backdrop-blur-md lg:hidden">
+      {/* Mobile Bottom Action Bar with iOS safe-area support */}
+      <div
+        style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-[#e2e8f0] bg-white/95 shadow-[0_-8px_24px_rgba(8,37,104,0.08)] backdrop-blur-md lg:hidden"
+      >
         <div className="grid grid-cols-2 divide-x divide-[#e2e8f0]">
           <a
             href={SITE_CONFIG.phoneUrl}

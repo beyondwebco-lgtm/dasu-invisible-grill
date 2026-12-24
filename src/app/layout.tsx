@@ -1,11 +1,19 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Manrope } from "next/font/google";
 import { SITE_CONFIG } from "@/data/site-config";
 import { buildLocalBusinessJsonLd } from "@/lib/seo";
+import { MotionProvider } from "@/components/MotionProvider";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { FloatingActions } from "@/components/FloatingActions";
 import "./globals.css";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#082568",
+};
 
 const inter = Inter({
   subsets: ["latin"],
@@ -45,15 +53,17 @@ export default function RootLayout({
 
   return (
     <html lang="en" className={`${inter.variable} ${manrope.variable}`}>
-      <body className="flex min-h-screen flex-col bg-white text-[#111827]">
+      <body className="flex min-h-[100svh] flex-col bg-white text-[#111827]">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <SiteHeader />
-        <main className="flex-1">{children}</main>
-        <SiteFooter />
-        <FloatingActions />
+        <MotionProvider>
+          <SiteHeader />
+          <main className="flex-1">{children}</main>
+          <SiteFooter />
+          <FloatingActions />
+        </MotionProvider>
       </body>
     </html>
   );

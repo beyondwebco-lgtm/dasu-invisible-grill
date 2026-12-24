@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
@@ -13,6 +13,7 @@ const SLIDE_INTERVAL_MS = 6500;
 export function HeroSlider() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const touchStartX = useRef<number | null>(null);
   const prefersReduced = useReducedMotion();
 
   const total = HERO_SLIDES.length;
@@ -29,14 +30,33 @@ export function HeroSlider() {
     setActiveIndex((index + total) % total);
   };
 
+  const handleTouchStart = (e: React.TouchEvent<HTMLElement>) => {
+    touchStartX.current = e.touches[0]?.clientX ?? null;
+    setPaused(true);
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent<HTMLElement>) => {
+    const startX = touchStartX.current;
+    const endX = e.changedTouches[0]?.clientX ?? null;
+    touchStartX.current = null;
+    setPaused(false);
+    if (startX === null || endX === null) return;
+    const delta = endX - startX;
+    if (Math.abs(delta) > 45) {
+      goTo(delta < 0 ? activeIndex + 1 : activeIndex - 1);
+    }
+  };
+
   const activeSlide = HERO_SLIDES[activeIndex];
 
   return (
     <section
       aria-label="Featured home protection solutions"
-      className="relative h-[600px] min-h-[560px] w-full overflow-hidden bg-[#051845] sm:h-[640px] lg:h-[calc(100vh-84px)] lg:max-h-[820px] lg:min-h-[620px]"
+      className="relative h-[78svh] max-h-[680px] min-h-[520px] w-full overflow-hidden bg-[#051845] sm:h-[640px] lg:h-[calc(100svh-84px)] lg:max-h-[820px] lg:min-h-[600px]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
     >
       {/* Background slides with crossfade & subtle zoom */}
       {HERO_SLIDES.map((slide, idx) => {
@@ -54,7 +74,7 @@ export function HeroSlider() {
               opacity: { duration: 0.9, ease: [0.22, 1, 0.36, 1] },
               scale: { duration: 7.5, ease: "easeOut" },
             }}
-            className="absolute inset-0"
+            className="absolute inset-0 transform-gpu will-change-[opacity,transform]"
             style={{ zIndex: isActive ? 1 : 0 }}
           >
             <Image
@@ -98,24 +118,24 @@ export function HeroSlider() {
                 </span>
               </div>
 
-              <h1 className="font-heading text-[34px] font-bold leading-[1.12] tracking-[-0.025em] text-white sm:text-[46px] lg:text-[58px]">
+              <h1 className="font-heading text-[30px] font-bold leading-[1.14] tracking-[-0.025em] text-white min-[400px]:text-[34px] sm:text-[46px] lg:text-[58px]">
                 {activeSlide.title}
               </h1>
 
-              <p className="mt-5 max-w-xl text-[16px] leading-[1.68] text-white/85 sm:text-[18px]">
+              <p className="mt-4 max-w-xl text-[15px] leading-[1.68] text-white/85 sm:mt-5 sm:text-[18px]">
                 {activeSlide.description}
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3.5">
+              <div className="mt-7 flex flex-col gap-3 min-[420px]:flex-row min-[420px]:flex-wrap min-[420px]:items-center sm:mt-8 sm:gap-3.5">
                 <Link
                   href={`/contact/?service=${encodeURIComponent(activeSlide.enquiryService)}`}
-                  className="inline-flex items-center justify-center bg-[#ed171f] px-7 py-3.5 text-[14px] font-semibold tracking-[0.02em] text-white transition-colors hover:bg-[#c81017] sm:text-[15px]"
+                  className="inline-flex w-full items-center justify-center bg-[#ed171f] px-7 py-3.5 text-[14px] font-semibold tracking-[0.02em] text-white transition-colors hover:bg-[#c81017] min-[420px]:w-auto sm:text-[15px]"
                 >
                   Request a Quote
                 </Link>
                 <a
                   href={SITE_CONFIG.phoneUrl}
-                  className="inline-flex items-center justify-center gap-2 border border-white/45 bg-white/10 px-7 py-3.5 text-[14px] font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white hover:text-[#082568] sm:text-[15px]"
+                  className="inline-flex w-full items-center justify-center gap-2 border border-white/45 bg-white/10 px-7 py-3.5 text-[14px] font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white hover:text-[#082568] min-[420px]:w-auto sm:text-[15px]"
                 >
                   <Phone className="h-4 w-4" />
                   <span>Call Now</span>
