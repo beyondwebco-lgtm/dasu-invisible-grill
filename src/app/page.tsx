@@ -21,6 +21,7 @@ import { ProcessTimeline } from "@/components/ProcessTimeline";
 import { GallerySection } from "@/components/GallerySection";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { ContactForm } from "@/components/ContactForm";
+import { ServiceAreas } from "@/components/ServiceAreas";
 import { LocationMap } from "@/components/LocationMap";
 import { ImageReveal, ParallaxFrame, Reveal } from "@/components/MotionPrimitives";
 
@@ -384,7 +385,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 11. Interactive Google Map */}
+      {/* 11. Service Coverage Areas */}
+      <ServiceAreas />
+
+      {/* 12. Interactive Google Map */}
       <LocationMap compact />
     </>
   );

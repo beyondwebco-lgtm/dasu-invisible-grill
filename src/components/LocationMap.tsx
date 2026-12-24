@@ -28,6 +28,9 @@ export function LocationMap({ compact = false }: LocationMapProps) {
                 <span className="ml-2 inline-block text-[13px] font-medium text-[#64748b]">
                   ({SITE_CONFIG.coordinates.dms})
                 </span>
+                <span className="mt-1 block text-[13.5px] font-medium text-[#0755c9]">
+                  {SITE_CONFIG.serviceCoverage.shortLabel}
+                </span>
               </span>
             </p>
           </div>

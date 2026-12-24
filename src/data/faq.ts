@@ -51,6 +51,6 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: "services-in-vijayawada",
     question: "Do you provide services in Vijayawada?",
     answer:
-      "Yes. Dasu Invisible Grill is based in Vijayawada (#12-5-42, Near Sri Durga Temple, Vijayawada, Andhra Pradesh – 520010) and handles local enquiries for residential and commercial spaces across Vijayawada.",
+      "Yes. Dasu Invisible Grill is based in Vijayawada (#12-5-42, Near Sri Durga Temple, Vijayawada, Andhra Pradesh – 520010) and serves all areas in Vijayawada as well as nearby localities within approximately 20 km, including Kanuru, Poranki, Ramavarappadu, Gollapudi, Tadepalli, Mangalagiri, Penamaluru, Enikepadu, Kankipadu, Ibrahimpatnam, and Gannavaram.",
   },
 ];

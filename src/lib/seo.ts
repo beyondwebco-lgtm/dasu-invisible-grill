@@ -77,10 +77,21 @@ export function buildLocalBusinessJsonLd() {
       longitude: SITE_CONFIG.coordinates.lng,
     },
     hasMap: SITE_CONFIG.googleMapsUrl,
-    areaServed: {
-      "@type": "City",
-      name: SITE_CONFIG.city,
-    },
+    areaServed: [
+      {
+        "@type": "City",
+        name: SITE_CONFIG.city,
+      },
+      {
+        "@type": "GeoCircle",
+        geoMidpoint: {
+          "@type": "GeoCoordinates",
+          latitude: SITE_CONFIG.coordinates.lat,
+          longitude: SITE_CONFIG.coordinates.lng,
+        },
+        geoRadius: String(SITE_CONFIG.serviceCoverage.radiusMeters),
+      },
+    ],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Home Protection Solutions",

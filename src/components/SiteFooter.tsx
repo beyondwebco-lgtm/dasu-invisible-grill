@@ -108,11 +108,16 @@ export function SiteFooter() {
                 </a>
                 <div className="flex items-start gap-3">
                   <MapPin className="mt-1 h-4 w-4 shrink-0 text-[#0755c9]" />
-                  <address className="not-italic leading-relaxed">
-                    {SITE_CONFIG.address.line1}
-                    <br />
-                    {SITE_CONFIG.address.line2}
-                  </address>
+                  <div>
+                    <address className="not-italic leading-relaxed">
+                      {SITE_CONFIG.address.line1}
+                      <br />
+                      {SITE_CONFIG.address.line2}
+                    </address>
+                    <p className="mt-2 text-[13px] text-white/65">
+                      {SITE_CONFIG.serviceCoverage.shortLabel}
+                    </p>
+                  </div>
                 </div>
                 <a
                   href={SITE_CONFIG.googleMapsUrl}

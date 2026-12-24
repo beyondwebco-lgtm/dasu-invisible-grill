@@ -288,9 +288,9 @@ export const WHY_CHOOSE_US = [
       "Encourage steady fresh airflow across living rooms, bedrooms, balconies, and utility areas.",
   },
   {
-    title: "Local service in Vijayawada",
+    title: "Vijayawada & nearby 20 km coverage",
     description:
-      "Responsive local enquiry support, site discussions, and measurements right in Vijayawada.",
+      "Serving all areas in Vijayawada and surrounding localities within 20 km for local enquiries and site measurements.",
   },
 ] as const;
 

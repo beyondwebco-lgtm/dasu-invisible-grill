@@ -3,6 +3,7 @@ import { buildPageMetadata } from "@/lib/seo";
 import { PageHeader } from "@/components/PageHeader";
 import { ServiceCards } from "@/components/ServiceCards";
 import { ProcessTimeline } from "@/components/ProcessTimeline";
+import { ServiceAreas } from "@/components/ServiceAreas";
 import { CtaBand } from "@/components/CtaBand";
 
 export const metadata = buildPageMetadata({
@@ -31,6 +32,7 @@ export default function ServicesPage() {
         </div>
       </div>
       <ProcessTimeline />
+      <ServiceAreas />
       <CtaBand />
     </>
   );

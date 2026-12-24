@@ -5,6 +5,7 @@ import { SITE_CONFIG, buildWhatsAppEnquiryUrl } from "@/data/site-config";
 import { PageHeader } from "@/components/PageHeader";
 import { ContactFormWithParams } from "@/components/ContactFormWithParams";
 import { LocationMap } from "@/components/LocationMap";
+import { ServiceAreas } from "@/components/ServiceAreas";
 import { ProcessTimeline } from "@/components/ProcessTimeline";
 
 export const metadata = buildPageMetadata({
@@ -126,6 +127,8 @@ export default function ContactPage() {
       </section>
 
       <LocationMap />
+
+      <ServiceAreas />
 
       <ProcessTimeline />
     </>
