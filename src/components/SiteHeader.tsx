@@ -71,11 +71,11 @@ export function SiteHeader() {
     <header
       className={`sticky top-0 z-50 w-full transition-all duration-300 ${
         scrolled
-          ? "border-b border-[#e2e8f0] bg-white/95 shadow-[0_6px_24px_rgba(8,37,104,0.06)] backdrop-blur-md"
-          : "border-b border-[#e2e8f0]/80 bg-white"
+          ? "border-b border-[#dbe4f2] bg-white/98 shadow-[0_6px_24px_rgba(8,37,104,0.07)] backdrop-blur-md"
+          : "border-b border-[#e8eef7] bg-white"
       }`}
     >
-      <div className="container-arch flex h-[76px] items-center justify-between gap-4">
+      <div className="container-arch flex h-[78px] items-center justify-between gap-4 sm:h-[84px]">
         <Link
           href="/"
           aria-label={`${SITE_CONFIG.companyName} — Home`}
@@ -215,7 +215,7 @@ export function SiteHeader() {
           >
             <nav
               aria-label="Mobile navigation"
-              className="container-arch flex max-h-[calc(100vh-76px)] flex-col gap-1 overflow-y-auto py-5 pb-8"
+              className="container-arch flex max-h-[calc(100vh-78px)] flex-col gap-1 overflow-y-auto py-5 pb-8"
             >
               {SITE_CONFIG.navigation.map((item) => {
                 if ("children" in item && item.children) {

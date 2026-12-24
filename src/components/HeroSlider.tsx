@@ -34,7 +34,7 @@ export function HeroSlider() {
   return (
     <section
       aria-label="Featured home protection solutions"
-      className="relative h-[600px] min-h-[560px] w-full overflow-hidden bg-[#051845] sm:h-[640px] lg:h-[calc(100vh-76px)] lg:max-h-[820px] lg:min-h-[620px]"
+      className="relative h-[600px] min-h-[560px] w-full overflow-hidden bg-[#051845] sm:h-[640px] lg:h-[calc(100vh-84px)] lg:max-h-[820px] lg:min-h-[620px]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >

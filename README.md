@@ -15,7 +15,7 @@ Static, responsive marketing website for **Dasu Invisible Grill – Vijayawada**
 
 Before going live with the production domain, confirm and update:
 
-1. **Official Brand Logo:** Place the provided Dasu Invisible Grill logo file in `public/images/logo.png` (or `.svg`) and replace the inline SVG mark inside `src/components/BrandLogo.tsx`.
+1. **Official Brand Logo (Integrated):** Uses the provided logo at `public/images/logo.webp` (plus `public/images/logo.png` for schema metadata and `src/app/icon.png` for the browser favicon).
 2. **Production Domain & Canonical URLs:** Update `siteUrl` and set `canonicalConfirmed: true` in `src/data/site-config.ts`. This automatically enables canonical tags, `sitemap.xml`, and `robots.txt` for the confirmed domain.
 3. **WhatsApp Integration (Confirmed):** Contact and WhatsApp enquiries are wired to `+91 7842174626` (`https://wa.me/917842174626`).
 4. **Proposed Service Categories:** Review `proposedSubServices` in `src/data/services.ts` and keep only the service types confirmed by the business owner.

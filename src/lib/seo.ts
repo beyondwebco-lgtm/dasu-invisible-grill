@@ -62,6 +62,7 @@ export function buildLocalBusinessJsonLd() {
     description: SITE_CONFIG.seo.defaultDescription,
     telephone: SITE_CONFIG.phoneRaw,
     url: SITE_CONFIG.siteUrl,
+    logo: `${SITE_CONFIG.siteUrl}/images/logo.png`,
     image: `${SITE_CONFIG.siteUrl}/images/hero-invisible-grills.webp`,
     address: {
       "@type": "PostalAddress",
